@@ -1,8 +1,18 @@
+
 import pandas as pd
 import streamlit as st
+from pathlib import Path
+
+# Get the project directory
+BASE_DIR = Path(__file__).resolve().parent
+
+# Excel data folder
+DATA_DIR = BASE_DIR / "data"
+
 
 @st.cache_data
 def load_data():
+
     tables = {}
 
     files = [
@@ -26,8 +36,18 @@ def load_data():
     ]
 
     for name in files:
-        tables[name] = pd.read_excel(
-            f"data/{name}.xlsx"
-        )
+
+        file_path = DATA_DIR / f"{name}.xlsx"
+
+        # Check whether Excel file exists
+        if not file_path.exists():
+            raise FileNotFoundError(
+                f"Excel file not found: {file_path}. "
+                f"Please ensure {name}.xlsx is uploaded "
+                f"inside the data folder."
+            )
+
+        # Load Excel file
+        tables[name] = pd.read_excel(file_path)
 
     return tables
