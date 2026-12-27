@@ -24,7 +24,7 @@ def load_data():
         "Calendar2",
         "dim_platform",
         "Funnel Stages",
-        "Platform",
+        "platform",
         "sessions",
         "Top N",
         "orders",
