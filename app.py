@@ -1,6 +1,4 @@
-
 import streamlit as st
-
 from data_loader import load_data
 from relationships import build_relationships
 from filters import apply_page_filters
@@ -155,13 +153,11 @@ st.markdown("""
 # LOAD DATA
 # --------------------------------------------------
 
-@st.cache_data
-def get_data():
-    original_tables = load_data()
-    return original_tables
+# --------------------------------------------------
+# LOAD DATA
+# --------------------------------------------------
 
-
-tables = get_data()
+tables = load_data()
 
 # Build relationships
 model = build_relationships(tables)

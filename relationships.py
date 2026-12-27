@@ -205,9 +205,8 @@ INACTIVE_RELATIONSHIPS = [
 # ============================================================
 # VALIDATION FUNCTIONS
 # ============================================================
-
 def get_table(tables, table_name):
-    """Retrieve a table from the data_loader dictionary."""
+    """Retrieve a table without making an unnecessary full copy."""
 
     if table_name not in tables:
         raise KeyError(
@@ -215,7 +214,7 @@ def get_table(tables, table_name):
             f"Available tables: {list(tables.keys())}"
         )
 
-    return tables[table_name].copy()
+    return tables[table_name]
 
 
 def validate_key(df, column, table_name):
@@ -241,17 +240,19 @@ def validate_key(df, column, table_name):
 # ============================================================
 
 def normalize_date(df, column):
-    """Normalize date columns before joining."""
+    """Normalize a date column without modifying the input."""
 
-    df = df.copy()
+    if column not in df.columns:
+        return df
 
-    if column in df.columns:
-        df[column] = pd.to_datetime(
-            df[column],
-            errors="coerce"
-        ).dt.normalize()
+    dates = pd.to_datetime(df[column], errors="coerce").dt.normalize()
 
-    return df
+    if df[column].equals(dates):
+        return df
+
+    result = df.copy()
+    result[column] = dates
+    return result
 
 
 # ============================================================
